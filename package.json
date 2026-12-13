@@ -1,5 +1,5 @@
 {
-  "name": "site",
+  "name": "murof-site",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -13,8 +13,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.3.3",
-    "firebase": "^12.19.0"
+    "astro": "^7.5.1",
+    "firebase": "^13.5.0"
   },
   "allowScripts": {
     "esbuild": true,

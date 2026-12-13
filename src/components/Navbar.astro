@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css"
-import "./Navbar.css"
+import "../styles/Navbar.css"
 import discord from "../assets/images/discord.png"
 import github from "../assets/images/github.png"
 
@@ -14,7 +14,7 @@ const page = Astro.url.pathname;
 
     <div class="center">
         <a href="/" data-astro-prefetch class={page === "/" ? "active" : ""}>Home</a>
-        <a href="/loja" data-astro-prefetch class={page === "/loja" ? "active" : ""}>Loja</a>
+        <!--<a href="/loja" data-astro-prefetch class={page === "/loja" ? "active" : ""}>Loja</a>-->
         <a href="/galeria" data-astro-prefetch class={page === "/galeria" ? "active" : ""}>Galeria</a>
         <a href="/projetos" data-astro-prefetch class={page === "/projetos" ? "active" : ""}>Projetos</a>
         <a href="/apoiadores" data-astro-prefetch class={page === "/apoiadores" ? "active" : ""}>Apoiadores</a>
