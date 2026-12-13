@@ -4,16 +4,17 @@ Repositório contendo todo código fonte do site da [Murof](https://murof.me/), 
 
 ## Features
 
-- Performance otimizada.
-- Design responsivo.
-- Firebase integrada.
-- Status do mine(mc.murof.me).
-- Integração com serviços do [servidor.](https://discord.gg/MWrYrytMCg
+- Performance otimizada
+- Design responsivo
+- Firebase integrada
+- Status do mine(mc.murof.me)
+- Integração com serviços do [servidor](https://discord.gg/MWrYrytMCg
 )
 
 ## License
 
-[MIT](LICENSE)
+- [MIT](LICENSE)
+- [Licença das artes](ART_LICENSE.md)
 
 ## Authors
 
