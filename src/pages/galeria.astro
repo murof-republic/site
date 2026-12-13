@@ -2,14 +2,6 @@
 import "../styles/global.css"
 import Layout from "../layouts/Layout.astro"
 import Tittle from "../components/Tittle.astro"
-import Arte from "../components/Arte.astro"
-import Card from "../components/Card.astro"
-
-import { buscarArtes } from "../firebase/artes"
-import { buscarArtistas } from "../firebase/apoiadores.ts"
-
-const artes = await buscarArtes()
-const artistas = await buscarArtistas()
 ---
 
 <Layout title="Murof — Galeria">
@@ -20,14 +12,7 @@ const artistas = await buscarArtistas()
                 subtitulo="Todas as artes aqui foram feitas pelo pessoal do servidor!"
             />
 
-            <section class="galeria" id="artes-lista">
-                {artes.map(arte => (
-                    <Arte
-                        arte={arte.url}
-                        nome={arte.nome}
-                        autor={arte.autor}
-                    />
-                ))}
+            <section class="galeria" id="artes-lista" hidden>
             </section>
 
             <Tittle
@@ -35,14 +20,7 @@ const artistas = await buscarArtistas()
                 subtitulo="Os créditos de cada artista — obrigado por contribuírem e fazerem parte do servidor!"
             />
 
-            <section class="artistas" id="artistas-lista">
-                {artistas.map(artista => (
-                    <Card 
-                        avatar={artista.avatar}
-                        nome={artista.nome}
-                        descricao={artista.descrição}
-                    />
-                ))}
+            <section class="artistas" id="artistas-lista" hidden>
             </section>
         </article>
     </main>
@@ -50,8 +28,10 @@ const artistas = await buscarArtistas()
     <script>
         import { atualizarArtes, atualizarArtistas } from "../scripts/firebase-content"
 
-        atualizarArtes("#artes-lista").catch(console.error)
-        atualizarArtistas("#artistas-lista").catch(console.error)
+        document.addEventListener("astro:page-load", () => {
+            atualizarArtes("#artes-lista").catch(console.error)
+            atualizarArtistas("#artistas-lista").catch(console.error)
+        })
     </script>
 
     <div class="modal" id="Modal">

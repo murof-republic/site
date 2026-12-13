@@ -3,7 +3,19 @@ import "../styles/global.css"
 import "../styles/index.css"
 
 import Layout from "../layouts/Layout.astro";
+import Card from "../components/Card.astro";
 import background from "../assets/images/background.webp"
+
+import { buscarApoiadores } from "../firebase/apoiadores"
+
+const apoiadores = await buscarApoiadores();
+const trigger = apoiadores.find(
+    (apoiador) => apoiador.id === "1369726597162205317"
+)!
+
+const mojave = apoiadores.find(
+    (apoiador) => apoiador.id === "1370119246276726944"
+)!
 ---
 
 <Layout title="Murof">
@@ -19,16 +31,25 @@ import background from "../assets/images/background.webp"
 				</div>
 
 				<div class="introduction-cards" id="apoiadores-destaque">
+					<Card
+						class="fixed"
+						avatar={trigger.avatar}
+						nome={trigger.nome}
+						descricao={"Acesse nosso repositório e organização no GitHub! Confira nossos projetos e wallpapers da comunidade."}
+						link="https://github.com/murof-republic"
+					/>
+
+					<Card
+						class="fixed"
+						avatar={mojave.avatar}
+						nome={mojave.nome}
+						descricao={"Tenha ferramentas para administração, interação e entretenimento, tudo em um só lugar."}
+						link="https://github.com/murof-republic/mojave"
+					/>
 				</div>
 			</section>
 		</article>
 	</main>
-
-	<script>
-		import { atualizarDestaques } from "../scripts/firebase-content"
-
-		atualizarDestaques("#apoiadores-destaque").catch(console.error)
-	</script>
 </Layout>
 
 

@@ -3,11 +3,7 @@ import "../styles/global.css"
 
 import Tittle from "../components/Tittle.astro";
 import Layout from "../layouts/Layout.astro"
-import Card from "../components/Card.astro";
 
-import { buscarApoiadores } from "../firebase/apoiadores"
-
-const apoiadores = await buscarApoiadores()
 ---
 
 <Layout title="Murof — Apoiadores">
@@ -18,14 +14,7 @@ const apoiadores = await buscarApoiadores()
                 subtitulo="Moderadores, Server Boosters e quem ajuda a manter o servidor funcionando. Valeu pelo apoio!"
             />
 
-            <section class="apoiadores" id="apoiadores-lista">
-                {apoiadores.map(apoiador => (
-                    <Card 
-                        avatar={apoiador.avatar}
-                        nome={apoiador.nome}
-                        descricao={apoiador.descrição}
-                    />
-                ))}
+            <section class="apoiadores" id="apoiadores-lista" hidden>
             </section>
         </article>
     </main>
@@ -33,7 +22,9 @@ const apoiadores = await buscarApoiadores()
     <script>
         import { atualizarApoiadores } from "../scripts/firebase-content"
 
-        atualizarApoiadores("#apoiadores-lista").catch(console.error)
+        document.addEventListener("astro:page-load", () => {
+            atualizarApoiadores("#apoiadores-lista").catch(console.error)
+        })
     </script>
 
     <style>
